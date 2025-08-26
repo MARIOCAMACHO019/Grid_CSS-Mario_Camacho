@@ -1,0 +1,216 @@
+:root {
+  --primary-color: rgb(236, 236, 236);
+  --secondary-color: rgb(21, 21, 21);
+  --blue-color: #2bc5cd;
+  --orange-color: #ff693d;
+  --border: 2px solid var(--blue-color);
+  --spacing: 28px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-columns: var(--spacing) repeat(4, 1fr) var(--spacing);
+  grid-template-rows: auto auto auto auto auto auto;
+  grid-template-areas:
+    ". header header header header ."
+    ". school student student student ."
+    ". school main main alumni ."
+    ". time main main alumni ."
+    ". time . . alumni ."
+    ". footer footer footer footer .";
+  gap: var(--spacing);
+  min-height: 100vh;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  text-align: center;
+}
+
+header {
+  grid-area: header;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: var(--spacing);
+  border-bottom: var(--border);
+}
+
+header h1 {
+  font-size: 3em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2em;
+  margin-bottom: 0;
+}
+
+.school {
+  grid-area: school;
+  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/d8ce469044b958508f4bdbab/blueschoolbackpackwithessentialsupplies_232148207678.jpg);
+  background-size: cover;
+  background-position: center;
+  border: var(--border);
+}
+
+.student {
+  grid-area: student;
+  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/9e4ce16148dd5cbeb1065410/89f80abe-6acd-d8dc-a341-3e571206975b.jpg);
+  background-size: cover;
+  background-position: center;
+  border: var(--border);
+}
+
+main {
+  grid-area: main;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: var(--spacing);
+  border: var(--border);
+  display: grid;
+  align-items: center;
+  justify-content: center;
+}
+
+main h2 {
+  font-size: 2.5em;
+  margin: 0;
+}
+
+.time {
+  grid-area: time;
+  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/773a5aa425b1502aaac14708/f2b45624-c8f6-3aa0-0ee4-58adda3c89b0.jpg);
+  background-size: cover;
+  background-position: center;
+  border: var(--border);
+}
+
+.alumni {
+  grid-area: alumni;
+  background-image: url(https://images03.nicepage.com/c461c07a441a5d220e8feb1a/89993ff69c3e5244ad2bf1ba/blondestudentgirlissmilingholdingfoldernotebookherhandsuniversitybackground_101969664.jpg);
+  background-size: cover;
+  background-position: center;
+  border: var(--border);
+}
+
+footer {
+  grid-area: footer;
+  background-color: var(--orange-color);
+  color: var(--primary-color);
+  padding: var(--spacing);
+  text-align: center;
+  border-top: var(--border);
+}
+
+footer h3 {
+  font-size: 2em;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+footer p {
+  font-size: 1em;
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+}
+
+footer button {
+  background-color: var(--blue-color);
+  color: var(--primary-color);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+footer button:hover {
+  background-color: darken(var(--blue-color), 10%);
+}
+
+@media (max-width: 1024px) {
+  body {
+    grid-template-columns: var(--spacing) repeat(3, 1fr) var(--spacing);
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      ". header header header ."
+      ". school student alumni ."
+      ". main main alumni ."
+      ". time . . ."
+      ". footer footer footer .";
+    gap: calc(var(--spacing) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-columns: var(--spacing) 1fr var(--spacing);
+    grid-template-rows: auto auto auto auto auto auto auto auto;
+    grid-template-areas:
+      ". header ."
+      ". school ."
+      ". student ."
+      ". main ."
+      ". time ."
+      ". alumni ."
+      ". footer .";
+    gap: calc(var(--spacing) / 2);
+  }
+
+  header h1 {
+    font-size: 2.5em;
+  }
+
+  header p {
+    font-size: 1em;
+  }
+
+  main h2 {
+    font-size: 2em;
+  }
+
+  footer h3 {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto auto auto;
+    grid-template-areas:
+      "header"
+      "school"
+      "student"
+      "main"
+      "time"
+      "alumni"
+      "footer";
+    gap: calc(var(--spacing) / 3);
+  }
+
+  header, main, footer, .school, .student, .time, .alumni {
+    padding: calc(var(--spacing) / 2);
+    border: none;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  main h2 {
+    font-size: 1.5em;
+  }
+
+  footer h3 {
+    font-size: 1.5em;
+  }
+}
